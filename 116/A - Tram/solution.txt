@@ -1,14 +1,19 @@
 n=int(input())
-exit=[]
-enter=[]
-for j in range(n):
-    a=input().split()
-    exit.append(int(a[0]))
-    enter.append(int(a[1]))
-current=0
-max=0
+ 
+arr=[]
+go=[]
+ 
 for i in range(n):
-    current=current+enter[i]-exit[i]
-    if current>max:
-          max=current
-print(max)          
+    
+    a,b=map(int, input().split())
+    arr.append(a) 
+    go.append(b)
+    
+c=[]
+rem=go[0]
+c.append(rem) 
+for t in range(1,n):
+    rem=rem-arr[t]+go[t]
+    c.append(rem) 
+    
+print (max(c))
